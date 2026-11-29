@@ -4,7 +4,7 @@
 
 This project demonstrates a production-grade, zero-cost AI architecture for financial analysis. It continuously polls live market data and news, embedding the information locally to provide context-aware, up-to-the-minute summaries of stock movements via a Terminal UI.
 
-> **Status:** work in progress. The ingestion layer is complete and tested; indexing, retrieval, synthesis and the dashboard are on the [roadmap](#roadmap).
+> **Status:** All core milestones (ingestion, local ChromaDB indexing, time-decay retrieval, LLM synthesis, and the Rich terminal UI) are implemented and tested.
 
 ## System Architecture
 
@@ -96,11 +96,11 @@ cp .env.example .env
 
 ### 4. Run the Terminal Dashboard
 
-> Coming with the Rich dashboard milestone (the entry point does not exist yet).
-
 ```bash
 python -m src.main
 ```
+
+Optional flags: `--tickers AAPL NVDA` (override default watchlist), `--top-k 5` (articles per query), `--no-initial-poll` (skip blocking initial fetch and use existing local ChromaDB cache). Inside the terminal, ask any question directly or use `/ticker`, `/watchlist`, `/refresh`, `/help`, and `/quit`.
 
 ## Roadmap
 
@@ -108,4 +108,4 @@ python -m src.main
 - [x] ChromaDB vector indexing with ticker metadata
 - [x] Time-decay relevance reranking
 - [x] LLM financial synthesis prompt
-- [ ] Interactive Rich terminal layout
+- [x] Interactive Rich terminal layout
