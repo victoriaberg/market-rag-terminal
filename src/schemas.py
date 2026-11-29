@@ -28,3 +28,11 @@ class RetrievedArticle(BaseModel):
     semantic_score: float
     recency_score: float
     final_score: float
+
+class SynthesisReport(BaseModel):
+    ticker: str
+    query: str
+    answer: str
+    sources: list[RetrievedArticle]
+    model: str
+    generated_at: datetime
