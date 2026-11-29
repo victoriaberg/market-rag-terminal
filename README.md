@@ -17,7 +17,7 @@ graph TD
     E[User Query <br/> 'Why is AAPL moving?'] --> F[Time-Decay RAG Retrieval]
     F -->|Ticker Metadata Filter| D
     D -->|Top 5 Context Chunks| G[Prompt Synthesis]
-    G -->|Context + Query| H[LLM Inference <br/> GitHub Models / Groq]
+    G -->|Context + Query| H[LLM Inference <br/> Groq / OpenAI-compatible]
     H -->|Financial Analysis| I[Rich Terminal UI]
 ```
 
@@ -65,7 +65,7 @@ Settings live in `src/config.py` and can be overridden through `.env`:
 | `ticker_aliases` | company names per ticker | Used by the news relevance filter. Add an entry when adding a ticker |
 | `poll_interval_seconds` | `180` | Time between polling cycles |
 | `news_per_ticker` | `10` | Max articles kept per ticker per cycle |
-| `llm_base_url` / `llm_model` / `llm_api_key` | GitHub Models, `gpt-4o-mini` | LLM endpoint (used from the synthesis step) |
+| `llm_base_url` / `llm_model` / `llm_api_key` | Groq, `openai/gpt-oss-20b` | OpenAI-compatible LLM endpoint |
 | `chroma_db_dir` | `./chroma_db` | Local vector store location |
 
 ## Local Setup Guide
@@ -88,7 +88,7 @@ pip install pytest  # to run the tests
 
 ### 3. Configure Environment Variables
 
-Copy the example environment file and add your free GitHub Models or Groq API key (only needed from the LLM synthesis step onward):
+Copy the example environment file and add your free Groq API key (from `console.groq.com`):
 
 ```bash
 cp .env.example .env
@@ -107,5 +107,5 @@ python -m src.main
 - [x] Ticker & news polling ingestion (`yfinance`)
 - [x] ChromaDB vector indexing with ticker metadata
 - [x] Time-decay relevance reranking
-- [ ] LLM financial synthesis prompt
+- [x] LLM financial synthesis prompt
 - [ ] Interactive Rich terminal layout
